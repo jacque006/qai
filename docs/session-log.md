@@ -7,29 +7,21 @@ Newest entry first. Read the top entry before you start.
 ### Where things stand
 
 - Phase 0 (discovery) is done. The findings are in `docs/discovery.md`.
-- Of Phase 1, only the mod skeleton exists (`usermod/QAI`). It changes no AI behavior.
-- Nothing is confirmed in the game. In November the mod was copied into LOUD's `usermods`
-  folder, but the game wrote no log, and the mod may never have been turned on in the Mod
-  Manager.
+- Of Phase 1, only the mod skeleton exists (`usermod/QAI`). It adds the styles `zerg rush` and
+  `turtle` to the lobby's list of AIs and logs which player has which style. The styles change no
+  AI behavior yet.
+- Nothing is confirmed in the game. The mod's two Lua files were only tested with stand-ins for
+  LOUD's function and the lobby. In November the first version was copied into LOUD's `usermods`
+  folder, but the game wrote no log, and the mod may never have been turned on in the Mod Manager.
 - The player can't test at the moment.
 
 ### Next steps, in this order
 
-1. Player: follow `usermod/QAI/README.md` until the log shows `QAI: hook loaded`. Everything
-   else depends on this.
-2. Settle the two questions below.
-3. Write the style settings, the two styles, and the governor, starting from the settings table
+1. Player: follow `usermod/QAI/README.md` until the log shows one army with the style `zerg rush`
+   and one that is stock LOUD. Everything else depends on this.
+2. Write the style settings, the two styles, and the governor, starting from the settings table
    in `docs/discovery.md`.
-4. Then the command-line tool, the capture step, and the test plan.
-
-### Questions for the player
-
-- **How is a style chosen?** `CLAUDE.md` describes one file that selects the style for the whole
-  game. A name in the lobby's AI list would select it per slot, and something has to tell the
-  QAI slot from the stock one anyway. See "Telling a QAI player from a stock one" in
-  `docs/discovery.md`.
-- **May the capture step read `$HOME/LOUD.log`?** The log is now outside the folders that
-  `CLAUDE.md` lets scripts read. Either allow that one file, or have the player pipe it in.
+3. Then the command-line tool, the capture step, and the test plan.
 
 ### Known problems
 
@@ -42,6 +34,9 @@ Newest entry first. Read the top entry before you start.
 
 ### Decisions
 
+- A style is picked per slot in the lobby, by the name of the AI (the player, 2026-12-29, for now).
+- The capture step may read `$HOME/LOUD.log` (the player, 2026-12-29). The log can contain player
+  names and chat, so the rules for what may be taken from it are unchanged.
 - Observation files stay on the player's machine and are shared in the chat. Git ignores them.
   The three from early November stay in the git history on purpose.
 - LOUD's code may be used if its authorship is credited publicly (a LOUD maintainer, on Discord,
