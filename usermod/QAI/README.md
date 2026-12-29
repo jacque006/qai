@@ -1,29 +1,66 @@
-# QAI usermod (skeleton)
+# QAI mod (skeleton)
 
-This is a pass-through skeleton. It changes no AI behavior. Its only job is to show
-that LOUD loads a usermod hook from the usermods folder.
+This mod adds the QAI styles to the lobby's list of AIs. They change no AI behavior yet: every
+style still plays like stock LOUD. For now, the mod only writes to the game log which player has
+which style.
 
-## Install (Proton, Ubuntu)
+## Install (Ubuntu, Steam with Proton)
 
-1. In the LOUD launcher, make sure **Documents mods enabled** is on.
-2. Copy the `usermod/QAI` folder from this repo into the game's usermods folder:
+1. Copy the mod into LOUD's `usermods` folder. From the root of this repo:
 
-   `<prefix>/pfx/drive_c/users/steamuser/My Documents/My Games/Gas Powered Games/Supreme Commander Forged Alliance/usermods/QAI`
+   ```bash
+   cp -r usermod/QAI "$HOME/.steam/steam/steamapps/common/Supreme Commander Forged Alliance/LOUD/usermods/"
+   ```
 
-   Create `usermods` if it doesn't exist. `<prefix>` is the Proton prefix for app 9420.
-3. Start a skirmish with AI slots set to LOUD.
+   To update the mod, run the same command again. The launcher's **Documents mods enabled**
+   setting is about a different folder and doesn't matter here.
 
-## What to look for
+2. Turn the mod on. In the skirmish lobby, click **Game Options**, then **Mod Manager**. Find
+   **QAI (vertical slice)** in the **Usermods** group, click it so that it turns green, and
+   click **Ok**. The game remembers this. The list of AIs for an open slot now has
+   **AI: LOUD QAI zerg rush** and **AI: LOUD QAI turtle**.
 
-The game log should contain one line from QAI:
+3. Make the game write a log, which it only does when the launch options ask for one. In Steam,
+   open the game's **Properties** and set **Launch Options** to the line below. If you already
+   have something in front of `%command%`, keep it.
 
-- `QAI: hook loaded; base AddGlobalBaseTemplate found, passing through unchanged`
+   ```
+   %command% /log "$HOME/LOUD.log" /init "..\LOUD\bin\LoudDataPath.lua"
+   ```
 
-If it says `NOT found`, the hook loaded before the base file. Report that, with the log line.
+   Use a full path for the log. A path like `..\LOUD\bin\LOUD.log` depends on the folder that
+   Steam starts the game in, and the game says nothing when it can't write there.
+
+## Check that it works
+
+Start a skirmish with one **AI: LOUD QAI zerg rush** and one **AI: LOUD**, let it run for half a
+minute, and quit the game. Then run this from the root of the repo:
+
+```bash
+grep -i qai ~/LOUD.log | tools/sanitize.sh
+```
+
+If everything works, these three lines are in the output. The army numbers can differ.
+
+```
+QAI: hook loaded; base AddGlobalBaseTemplate found, passing through unchanged
+QAI: army 2 plays style 'zerg rush' (styles change nothing yet)
+QAI: army 3 is stock LOUD
+```
+
+| If you see | It means |
+|---|---|
+| Both armies are stock LOUD | The hook runs, but the style didn't reach it. Share the output. |
+| `AddGlobalBaseTemplate NOT found` | The hook runs, but LOUD's function isn't there. Share the output. |
+| No line with `QAI: hook loaded` | The hook didn't run. Check that the mod is on (step 2). |
+| Nothing at all | LOUD didn't find the mod's folder. Check step 1. |
+| `No such file or directory` | The game wrote no log. Check step 3. |
+
+Share only this output, not the whole log. The log can contain player names and chat.
 
 ## Uninstall
 
-Delete the `QAI` folder from `usermods`. Nothing else was changed.
+Delete the folder `LOUD/usermods/QAI`. The mod changes no other file.
 
 ## Attribution
 

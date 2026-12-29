@@ -11,6 +11,8 @@
 #   3. Records structure only: extracted file names and sizes, function names with line
 #      numbers, and knob-like assignments with their numeric values (matched text only).
 #   4. Runs tools/sanitize.sh --check on the report and writes observations/<date>-ai-N.txt.
+#      That file stays on this machine: git ignores it. Read it, then attach it to the chat
+#      with the agent.
 #
 # Nothing extracted is written into the repo. Full source lines are never printed.
 
@@ -134,9 +136,9 @@ report | sed "s#${TMP}/##g" | "$SAN" > "$OUT"
 
 if "$SAN" --check "$OUT"; then
   echo "discover_ai: wrote and checked observations/$(basename "$OUT")"
-  echo "discover_ai: commit this file and tell the agent it's ready."
+  echo "discover_ai: git ignores this file. Read it, then attach it to the chat with the agent."
 else
   rm -f "$OUT"
-  echo "discover_ai: the output failed the privacy check and was deleted. Nothing was committed." >&2
+  echo "discover_ai: the output failed the privacy check and was deleted." >&2
   exit 1
 fi
