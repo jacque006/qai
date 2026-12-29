@@ -3,7 +3,8 @@
 #
 # Run on the game machine from a checkout of this repo:
 #   tools/discover_local.sh
-# Writes observations/<date>-discovery-N.txt (sanitized). Commit that file and tell the agent it's ready.
+# Writes observations/<date>-discovery-N.txt (sanitized). That file stays on this machine: git
+# ignores it. Read it, then attach it to the chat with the agent.
 #
 # Reads only: the resolved Steam library's Supreme Commander Forged Alliance install directory, and
 # the Proton compatdata prefix for app 9420 (top-level *.log files only). Never reads
@@ -250,10 +251,10 @@ report | "$SAN" > "$OUT"
 
 if "$SAN" --check "$OUT"; then
   echo "discover_local: wrote and checked observations/$(basename "$OUT")"
-  echo "discover_local: commit this file and tell the agent it's ready."
+  echo "discover_local: git ignores this file. Read it, then attach it to the chat with the agent."
 else
   rm -f "$OUT"
-  echo "discover_local: the output failed the privacy check and was deleted. Nothing was committed." >&2
+  echo "discover_local: the output failed the privacy check and was deleted." >&2
   echo "discover_local: report this to the agent; no file was written." >&2
   exit 1
 fi

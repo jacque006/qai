@@ -1,3 +1,4 @@
-# Local-only outputs. Do not commit: they may contain LOUD material
-# whose license is unconfirmed. Discovery scripts write here by default.
+# Observation files stay on the machine that made them. They describe someone's game install
+# and can hold excerpts of LOUD files, and git history is public for good. The scripts in
+# tools/ write here.
 observations/
