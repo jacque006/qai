@@ -22,5 +22,6 @@ contents of this repository. It does not cover LOUD or the bundled mods.
 
 ## Status
 
-Phase 0 (discovery) is done, and its decisions are in `docs/discovery.md`. The QAI
-usermod skeleton (`usermod/QAI`) is a pass-through hook. It changes no AI behavior yet.
+Phase 0 (discovery) is done, and its findings are in `docs/discovery.md`. The mod in
+`usermod/QAI` is a skeleton: it changes no AI behavior yet, and it has not been confirmed in
+the game. `docs/session-log.md` says what comes next.
