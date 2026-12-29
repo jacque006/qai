@@ -1,6 +1,8 @@
 # QAI mod (skeleton)
 
-This mod changes no AI behavior yet. Its only job is to show that LOUD loads a QAI hook.
+This mod adds the QAI styles to the lobby's list of AIs. They change no AI behavior yet: every
+style still plays like stock LOUD. For now, the mod only writes to the game log which player has
+which style.
 
 ## Install (Ubuntu, Steam with Proton)
 
@@ -15,7 +17,8 @@ This mod changes no AI behavior yet. Its only job is to show that LOUD loads a Q
 
 2. Turn the mod on. In the skirmish lobby, click **Game Options**, then **Mod Manager**. Find
    **QAI (vertical slice)** in the **Usermods** group, click it so that it turns green, and
-   click **Ok**. The game remembers this.
+   click **Ok**. The game remembers this. The list of AIs for an open slot now has
+   **AI: LOUD QAI zerg rush** and **AI: LOUD QAI turtle**.
 
 3. Make the game write a log, which it only does when the launch options ask for one. In Steam,
    open the game's **Properties** and set **Launch Options** to the line below. If you already
@@ -30,29 +33,30 @@ This mod changes no AI behavior yet. Its only job is to show that LOUD loads a Q
 
 ## Check that it works
 
-Start a skirmish with at least one **AI: LOUD**, let it run for half a minute, and quit the
-game. Then run:
+Start a skirmish with one **AI: LOUD QAI zerg rush** and one **AI: LOUD**, let it run for half a
+minute, and quit the game. Then run this from the root of the repo:
 
 ```bash
-grep -i qai ~/LOUD.log
+grep -i qai ~/LOUD.log | tools/sanitize.sh
 ```
 
-| You see | It means |
+If everything works, these three lines are in the output. The army numbers can differ.
+
+```
+QAI: hook loaded; base AddGlobalBaseTemplate found, passing through unchanged
+QAI: army 2 plays style 'zerg rush' (styles change nothing yet)
+QAI: army 3 is stock LOUD
+```
+
+| If you see | It means |
 |---|---|
-| `QAI: hook loaded; base AddGlobalBaseTemplate found, …` | The mod works. |
-| `QAI: hook loaded; base AddGlobalBaseTemplate NOT found …` | The hook runs, but LOUD's function isn't there. Report this line. |
-| Other lines only | LOUD found the folder, but the hook didn't run. Check that the mod is on, and that an **AI: LOUD** was in the game. |
-| Nothing | LOUD didn't find the folder. Check step 1. |
+| Both armies are stock LOUD | The hook runs, but the style didn't reach it. Share the output. |
+| `AddGlobalBaseTemplate NOT found` | The hook runs, but LOUD's function isn't there. Share the output. |
+| No line with `QAI: hook loaded` | The hook didn't run. Check that the mod is on (step 2). |
+| Nothing at all | LOUD didn't find the mod's folder. Check step 1. |
 | `No such file or directory` | The game wrote no log. Check step 3. |
 
-Share only the lines that `grep` prints. The full log can contain player names and chat.
-
-Without a log, a saved replay can tell whether the mod was on, because it lists the active
-mods. This prints the replays that were played with QAI:
-
-```bash
-grep -r -a -l qai-style-governor-v0 "$HOME/.local/share/Steam/steamapps/compatdata/9420/pfx/drive_c/users/steamuser/Documents/My Games/Gas Powered Games/Supreme Commander Forged Alliance/replays"
-```
+Share only this output, not the whole log. The log can contain player names and chat.
 
 ## Uninstall
 

@@ -52,23 +52,21 @@ shared table.
 Don't rename `CarrierScouts`, `CarrierFighters`, or `CarrierTorpedoBombers`. LOUD compares
 builder names with these three (`lua/AI/aibehaviors.lua`).
 
-## Open: telling a QAI player from a stock one
+## Decision: the lobby has one AI per style
 
-Every LOUD AI has the key `loud`, and LOUD checks for it (`lua/AI/aiutilities.lua` and
-`lua/sim/ScenarioUtilities.lua`). A QAI player must keep that key, so the key can't tell the
-two apart.
+Chosen by the player on 2026-12-29, for now. Every LOUD AI has the key `loud`, and LOUD checks
+for it (`lua/AI/aiutilities.lua` and `lua/sim/ScenarioUtilities.lua`). A QAI player must keep that
+key, so the key can't tell a QAI player from a stock one. The name can:
 
-The lobby offers a way. It adds the AIs that an active mod lists in `lua/AI/CustomAIs_v2/*.lua`
-(`GetAIList` in `lua/EnhancedLobby.lua`). QAI could list one AI per style, each with the key
-`loud` and its own name, such as `AI: LOUD QAI zerg rush`. The name becomes part of the AI's
-nickname, where the hook can read it. Two limits:
-
+- The lobby adds the AIs that an active mod lists in `lua/AI/CustomAIs_v2/*.lua` (`GetAIList` in
+  `lua/EnhancedLobby.lua`). QAI's list is `usermod/QAI/lua/AI/CustomAIs_v2/qai.lua`.
+- The lobby makes the name part of the player's nickname, such as
+  `Somebody (AI: LOUD QAI zerg rush)`. The hook reads the style from there.
 - The name must contain `AI: LOUD`. Otherwise LOUD doesn't start its AI (`lua/aibrain.lua`).
-- The lobby cuts names at 24 characters.
+- The lobby cuts names at 24 characters. `AI: LOUD QAI turtle siege` has 25, so that style is
+  just called `turtle` in the lobby.
 
-The player would pick a style for each slot in the lobby, with no file to edit, and two styles
-could play each other. This would replace the `styles/active_style.lua` file that `CLAUDE.md`
-describes, so it is the player's decision.
+The player picks a style per slot, with no file to edit, and two styles can play each other.
 
 ## Settings a style could change
 
